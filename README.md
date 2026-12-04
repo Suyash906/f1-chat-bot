@@ -49,7 +49,7 @@ If the vector lookup fails (DB unreachable or not configured), the chat still an
    ASTRA_DB_COLLECTION=f1gpt
    ```
 
-   The endpoint and token are on the database's page in the Astra dashboard. The code currently always uses `default_keyspace`; `ASTRA_DB_NAMESPACE` is read but not applied.
+   The endpoint and token are on the database's page in the Astra dashboard. The collection name may only contain letters, numbers and underscores (no hyphens), up to 48 characters. The code currently always uses `default_keyspace`; `ASTRA_DB_NAMESPACE` is read but not applied.
 
 3. Seed the vector database:
 
@@ -57,9 +57,7 @@ If the vector lookup fails (DB unreachable or not configured), the chat still an
    npm run seed
    ```
 
-   This scrapes the URLs listed in `scripts/loadDb.ts`, embeds each chunk and inserts it. It uses OpenAI credits, and re-running it inserts duplicate chunks; drop the collection first if you want a clean reload.
-
-   > **Note:** the collection definition in `scripts/loadDb.ts` includes an Astra "vectorize" `service` block that expects an OpenAI key named `OPENAI_API_KEY` to be configured under Astra → Settings → Integrations. Either add that integration, or remove the `service` block (the script computes its own embeddings, so it isn't needed).
+   This creates the vector collection if needed (1536 dimensions, cosine), scrapes the URLs listed in `scripts/loadDb.ts`, embeds each chunk with OpenAI and inserts it. It uses OpenAI credits, and re-running it inserts duplicate chunks; drop the collection first if you want a clean reload.
 
 4. Run the app:
 

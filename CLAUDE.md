@@ -24,6 +24,7 @@ F1GPT: a Next.js 15 (App Router) RAG chatbot. OpenAI embeddings + Astra DB vecto
 - Send only `{ role, content }` to OpenAI; `useChat` messages carry extra fields.
 - Embedding model and dimension (1536) must match between `route.ts` and `scripts/loadDb.ts`.
 - `scripts/` is excluded from `tsconfig.json` so the Next build doesn't type-check it; ts-node still runs it (CommonJS override in `tsconfig.json`).
+- Astra collection names allow only `[A-Za-z0-9_]`, max 48 chars (`f1-chat-bot` is rejected; use `f1_chat_bot`).
 - Both files use the default Astra keyspace; `ASTRA_DB_NAMESPACE` is read but not passed to `client.db()`.
 - `.env` holds real secrets: never print or commit it. Required vars: `OPENAI_API_KEY`, `ASTRA_DB_API_ENDPOINT`, `ASTRA_DB_APPLICATION_TOKEN`, `ASTRA_DB_NAMESPACE`, `ASTRA_DB_COLLECTION`.
 - Components are untyped JS-style TSX (`strict: false`); match the surrounding style.
