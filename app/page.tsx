@@ -59,7 +59,7 @@ const Home = () => {
     }
     return(
         <main>
-            <Image src={f1gpt} width="250" alt="F1GPT"/>
+            <Image src={f1gpt} width="250" alt="F1GPT" className={noMessages ? "logo" : "logo compact"}/>
             <section className={noMessages?"":"populated"}>
                 {noMessages ? (
                     <>
