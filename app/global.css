@@ -126,3 +126,24 @@ input:focus {
     color: #383838;
     box-shadow: #959da533 0 8px 24px;
 }
+
+.bubble.error-bubble {
+    border-radius: 20px 20px 20px 0;
+    background-color: #ffe1e1;
+    color: #8a1c1c;
+    border-left: 4px solid #d93025;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.retry-button {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    background-color: #411b8d;
+    cursor: pointer;
+}
