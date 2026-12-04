@@ -176,6 +176,13 @@ input:focus {
     cursor: pointer;
 }
 
-main > img {
+main > img.logo {
     flex-shrink: 0;
+    width: 250px;
+    height: auto;
+    transition: width 0.3s ease;
+}
+
+main > img.logo.compact {
+    width: 90px;
 }

@@ -3,33 +3,34 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "seed": "ts-node ./scripts/loadDb.ts"
   },
   "dependencies": {
+    "@ai-sdk/react": "^4.0.195",
     "@datastax/astra-db-ts": "^2.0.1",
-    "@langchain/community": "^0.3.45",
-    "@langchain/core": "^0.3.57",
-    "ai": "^4.3.16",
+    "@langchain/community": "^1.1.29",
+    "@langchain/core": "^1.5.2",
+    "@langchain/textsplitters": "^1.0.2",
+    "ai": "^7.1.0",
     "dotenv": "^16.5.0",
-    "langchain": "^0.3.27",
-    "next": "^15.5.29",
-    "openai": "^5.1.1",
-    "puppeteer": "^24.9.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "next": "^16.5.0",
+    "openai": "^7.69.0",
+    "puppeteer": "^26.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "ts-node": "^10.9.2",
-    "web-streams-polyfill": "^4.1.0"
+    "web-streams-polyfill": "^4.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^5"
   }
 }

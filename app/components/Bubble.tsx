@@ -1,5 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { getMessageText } from "../lib/messageText";
 
 // Open links from model answers in a new tab.
 const markdownComponents = {
@@ -7,7 +8,8 @@ const markdownComponents = {
 };
 
 const Bubble = ({message}) => {
-    const { content, role} = message;
+    const { role } = message;
+    const content = getMessageText(message);
     return (
         <div className={`${role} bubble`}>
             {role === "assistant" ? (
