@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useRef } from "react";
 import Image from "next/image"
 import f1gpt from "./assets/f1gpt.png";
 import {useChat} from "ai/react";
@@ -25,6 +26,13 @@ const Home = () => {
         onError: (err) => console.error("Chat request failed:", err),
     })
     const noMessages = !messages || messages.length === 0;
+    const bottomRef = useRef<HTMLDivElement>(null);
+
+    // Keep the newest message in view as replies stream in.
+    useEffect(() => {
+        bottomRef.current?.scrollIntoView({ block: "end" });
+    }, [messages, isLoading, error]);
+
     const handlePrompt = ( promptText ) => {
         const msg: Message = {
             id: crypto.randomUUID(),
@@ -59,13 +67,14 @@ const Home = () => {
                             <button type="button" className="retry-button" onClick={() => reload()}>Retry</button>
                         </div>
                     )}
+                    <div ref={bottomRef}/>
                     </>
                 )}
-                <form onSubmit={handleSubmit}>
-                    <input className="question-box" onChange={handleInputChange} value={input} placeholder="Ask me something..."/>
-                    <input type="submit"/>
-                </form>
             </section>
+            <form onSubmit={handleSubmit}>
+                <input className="question-box" onChange={handleInputChange} value={input} placeholder="Ask me something..."/>
+                <input type="submit"/>
+            </form>
         </main>
     )
 }
