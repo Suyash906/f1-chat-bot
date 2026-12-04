@@ -8,8 +8,22 @@ import Bubble from "./components/Bubble";
 import LoadingBubble from "./components/LoadingBubble";
 import PromptSugesstionRow from "./components/PromptSugesstionRow";
 
+// useChat throws an Error whose message is the response body; our API returns { error: "..." }.
+const getErrorMessage = (error: Error): string => {
+    try {
+        const parsed = JSON.parse(error.message);
+        if (parsed && typeof parsed.error === "string") return parsed.error;
+    } catch {
+        // Not JSON; fall through.
+    }
+    return error.message?.trim() || "Something went wrong. Please try again.";
+};
+
 const Home = () => {
-    const {append, isLoading, messages, input, handleInputChange, handleSubmit} = useChat()
+    const {append, isLoading, messages, input, handleInputChange, handleSubmit, error, reload} = useChat({
+        streamProtocol: "text",
+        onError: (err) => console.error("Chat request failed:", err),
+    })
     const noMessages = !messages || messages.length === 0;
     const handlePrompt = ( promptText ) => {
         const msg: Message = {
@@ -39,6 +53,12 @@ const Home = () => {
                     <>
                     {messages.map((message, index) => <Bubble key={`message-${index}`} message={message} /> )}
                     {isLoading && <LoadingBubble/>}
+                    {error && !isLoading && (
+                        <div className="bubble error-bubble" role="alert">
+                            <span>{getErrorMessage(error)}</span>
+                            <button type="button" className="retry-button" onClick={() => reload()}>Retry</button>
+                        </div>
+                    )}
                     </>
                 )}
                 <form onSubmit={handleSubmit}>

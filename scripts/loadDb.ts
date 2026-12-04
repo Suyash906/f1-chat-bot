@@ -45,13 +45,6 @@ const collection_definition = {
     vector: {
       dimension: MODEL_DIMENSIONS,
       metric: "cosine" as SimilarityMetric,
-      service: {
-        provider: "openai",
-        modelName: "text-embedding-3-small",
-        authentication: {
-          providerKey: "OPENAI_API_KEY",
-        },
-      },
     },
   };
 
