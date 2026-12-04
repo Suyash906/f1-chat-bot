@@ -25,7 +25,7 @@ If the vector lookup fails (DB unreachable or not configured), the chat still an
 
 ## Prerequisites
 
-- Node.js 22+
+- Node.js 22.12+ (required by Puppeteer 26, `openai@7` and `ai@7`)
 - An OpenAI API key with credits
 - An Astra DB **Serverless (Vector)** database
 
@@ -37,7 +37,7 @@ If the vector lookup fails (DB unreachable or not configured), the chat still an
    npm install --legacy-peer-deps
    ```
 
-   `--legacy-peer-deps` is required: peers of `@langchain/community@0.3` pin `openai@4` and `zod@3`, while this project uses `openai@7` and `zod@4`.
+   `--legacy-peer-deps` is required: `@langchain/community` lists `@browserbasehq/stagehand` (unused here) as a peer, and it pins `openai@4` / `zod@3`, while this project uses `openai@7` and `zod@4`.
 
 2. Create a `.env` file in the project root:
 
@@ -57,7 +57,23 @@ If the vector lookup fails (DB unreachable or not configured), the chat still an
    npm run seed
    ```
 
-   This creates the vector collection if needed (1536 dimensions, cosine), scrapes the URLs listed in `scripts/loadDb.ts`, embeds each chunk with OpenAI and inserts it. It uses OpenAI credits, and re-running it inserts duplicate chunks; drop the collection first if you want a clean reload.
+   This creates the vector collection if needed (1536 dimensions, cosine), scrapes the URLs listed in `scripts/loadDb.ts`, embeds each chunk with OpenAI and inserts it. It uses OpenAI credits.
+
+   Re-running is safe. Each chunk's `_id` is a hash of its URL and text, so chunks that are already stored are skipped and not re-embedded. A URL's chunks that are no longer on the page are deleted, unless the new scrape is less than half the size of what's stored (usually a blocked page). The script exits non-zero if any URL fails.
+
+   To seed only specific pages:
+
+   ```bash
+   npm run seed -- https://en.wikipedia.org/wiki/Jessica_Hawkins
+   ```
+
+   To try it without touching your real collection, override the collection name in the shell (it takes precedence over `.env`), then drop that collection in the Astra dashboard afterwards:
+
+   ```bash
+   ASTRA_DB_COLLECTION=f1_seed_test npm run seed -- <url>
+   ```
+
+   Collections seeded before this change have random ids and no `url` field, so re-seeding them would add every chunk a second time. Drop such a collection once before re-seeding.
 
 4. Run the app:
 
@@ -74,7 +90,7 @@ If the vector lookup fails (DB unreachable or not configured), the chat still an
 | `npm run dev` | Start the dev server (Turbopack) |
 | `npm run build` | Production build (does not need env vars) |
 | `npm start` | Serve the production build |
-| `npm run seed` | Scrape, embed and load F1 data into Astra DB |
+| `npm run seed [-- <url>...]` | Scrape, embed and load F1 data into Astra DB (all URLs, or only the given ones) |
 
 ## API
 
@@ -112,5 +128,4 @@ scripts/
 
 ## Known limitations
 
-- Replies are rendered as plain text; markdown from the model is not formatted.
 - Answers are only as current as the last seed run.
