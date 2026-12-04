@@ -19,13 +19,13 @@ A Next.js chat app that answers Formula One questions using retrieval-augmented 
 - **Embeddings:** `text-embedding-3-small` (1536 dimensions, cosine similarity)
 - **Chat model:** `gpt-4o-mini`
 - **Vector store:** DataStax Astra DB (Serverless Vector)
-- **Frontend:** Next.js 15 App Router + Vercel AI SDK `useChat`
+- **Frontend:** Next.js 16 App Router + Vercel AI SDK v7 `useChat` (`TextStreamChatTransport`)
 
 If the vector lookup fails (DB unreachable or not configured), the chat still answers from the model's own knowledge and logs a warning.
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - An OpenAI API key with credits
 - An Astra DB **Serverless (Vector)** database
 
@@ -37,7 +37,7 @@ If the vector lookup fails (DB unreachable or not configured), the chat still an
    npm install --legacy-peer-deps
    ```
 
-   `--legacy-peer-deps` is required: an optional peer of `@langchain/community` pins `openai@4`, while this project uses `openai@5`.
+   `--legacy-peer-deps` is required: peers of `@langchain/community@0.3` pin `openai@4` and `zod@3`, while this project uses `openai@7` and `zod@4`.
 
 2. Create a `.env` file in the project root:
 
